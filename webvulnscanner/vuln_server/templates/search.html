@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search — VulnApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+        .navbar { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 30px; }
+        .navbar a { color: #ecf0f1; text-decoration: none; margin-right: 20px; font-weight: bold; }
+        .card { background: white; border-radius: 6px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        input[type=text] { width: 75%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 1em; }
+        button { padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 1em; }
+        .result-box { background: #f8f9fa; border: 1px solid #dee2e6; padding: 14px; border-radius: 4px; font-family: monospace; margin-top: 16px; white-space: pre-wrap; }
+        .vuln-note { background: #fff3cd; border: 1px solid #ffc107; padding: 10px; border-radius: 4px; margin-top: 16px; font-size: 0.85em; }
+        h2 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/search">Search</a>
+        <a href="/login">Login</a>
+        <a href="/comments">Comments</a>
+    </div>
+
+    <div class="card">
+        <h2>Product Search</h2>
+        <!-- INTENTIONAL VULNERABILITY: No CSRF token, GET-based form -->
+        <form method="GET" action="/search">
+            <input type="text" name="q" value="{{ query }}" placeholder="Search products...">
+            <button type="submit">Search</button>
+        </form>
+
+        {% if query %}
+        <!-- INTENTIONAL XSS: query is reflected here without HTML encoding -->
+        <p>You searched for: <strong>{{ query }}</strong></p>
+
+        <div class="result-box">{{ result }}</div>
+
+        {% if sqli_type %}
+        <div style="background:#fde8e8;border:1px solid #e74c3c;padding:10px;border-radius:4px;margin-top:12px;font-size:0.85em;">
+            <strong>⚠ SQLi Detected (simulation):</strong> {{ sqli_type }} injection pattern found in query.
+            The backend returned a simulated vulnerable response.
+        </div>
+        {% endif %}
+        {% endif %}
+
+        <div class="vuln-note">
+            <strong>⚠ Vulnerabilities demonstrated here:</strong><br>
+            • Reflected XSS: input is echoed without HTML encoding (A03)<br>
+            • SQL Injection: query simulates vulnerable DB backend (A03)<br>
+            • Try: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code><br>
+            • Try: <code>' OR 1=1--</code> or <code>' UNION SELECT NULL--</code>
+        </div>
+    </div>
+</body>
+</html>

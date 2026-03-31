@@ -1,0 +1,71 @@
+{
+  "_comment": "Common default credentials for authentication testing. For authorized testing only.",
+  "common_pairs": [
+    {"username": "admin", "password": "admin"},
+    {"username": "admin", "password": "password"},
+    {"username": "admin", "password": "password123"},
+    {"username": "admin", "password": "123456"},
+    {"username": "admin", "password": "admin123"},
+    {"username": "admin", "password": "letmein"},
+    {"username": "admin", "password": "qwerty"},
+    {"username": "admin", "password": "1234"},
+    {"username": "admin", "password": "12345678"},
+    {"username": "admin", "password": ""},
+    {"username": "administrator", "password": "administrator"},
+    {"username": "administrator", "password": "admin"},
+    {"username": "administrator", "password": "password"},
+    {"username": "administrator", "password": ""},
+    {"username": "root", "password": "root"},
+    {"username": "root", "password": "toor"},
+    {"username": "root", "password": "password"},
+    {"username": "root", "password": ""},
+    {"username": "user", "password": "user"},
+    {"username": "user", "password": "password"},
+    {"username": "guest", "password": "guest"},
+    {"username": "guest", "password": ""},
+    {"username": "test", "password": "test"},
+    {"username": "test", "password": "password"},
+    {"username": "demo", "password": "demo"},
+    {"username": "demo", "password": "password"},
+    {"username": "superuser", "password": "superuser"},
+    {"username": "sysadmin", "password": "sysadmin"},
+    {"username": "manager", "password": "manager"},
+    {"username": "operator", "password": "operator"}
+  ],
+  "service_defaults": {
+    "mysql": [
+      {"username": "root", "password": ""},
+      {"username": "root", "password": "mysql"},
+      {"username": "mysql", "password": "mysql"}
+    ],
+    "postgres": [
+      {"username": "postgres", "password": "postgres"},
+      {"username": "postgres", "password": ""}
+    ],
+    "tomcat": [
+      {"username": "tomcat", "password": "tomcat"},
+      {"username": "admin", "password": "admin"},
+      {"username": "manager", "password": "manager"},
+      {"username": "role1", "password": "role1"}
+    ],
+    "jenkins": [
+      {"username": "admin", "password": "admin"},
+      {"username": "jenkins", "password": "jenkins"}
+    ],
+    "jira": [
+      {"username": "admin", "password": "admin"}
+    ],
+    "wordpress": [
+      {"username": "admin", "password": "admin"},
+      {"username": "admin", "password": "password"}
+    ]
+  },
+  "sqli_bypass": [
+    "admin' --",
+    "admin'/*",
+    "' OR 1=1--",
+    "' OR 'x'='x",
+    "' OR '1'='1",
+    "admin' OR '1'='1"
+  ]
+}

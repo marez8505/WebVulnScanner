@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login — VulnApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 80px auto; padding: 0 20px; background: #f5f5f5; }
+        .card { background: white; border-radius: 6px; padding: 32px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; margin-top: 0; }
+        input { width: 100%; padding: 10px; margin: 6px 0 16px 0; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; font-size: 1em; }
+        button { width: 100%; padding: 12px; background: #3498db; color: white; border: none; border-radius: 4px; font-size: 1em; cursor: pointer; }
+        button:hover { background: #2980b9; }
+        .error { background: #fde8e8; border: 1px solid #e74c3c; padding: 10px; border-radius: 4px; color: #c0392b; margin-bottom: 16px; }
+        .vuln-note { background: #fff3cd; border: 1px solid #ffc107; padding: 10px; border-radius: 4px; margin-top: 20px; font-size: 0.85em; }
+        .creds { font-family: monospace; background: #f8f9fa; padding: 8px; border-radius: 3px; margin-top: 8px; }
+        a { color: #3498db; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Login</h2>
+
+        <!-- INTENTIONAL VULNERABILITY: No CSRF token in this form -->
+        <!-- INTENTIONAL VULNERABILITY: No rate limiting on this endpoint -->
+        <form method="POST" action="/login">
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+            <label>Username</label>
+            <input type="text" name="username" value="{{ username }}" placeholder="Enter username" autocomplete="off">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password">
+            <!-- No hidden CSRF token field here — INTENTIONAL -->
+            <button type="submit">Login</button>
+        </form>
+
+        <div class="vuln-note">
+            <strong>⚠ Test Credentials (intentional weak defaults):</strong>
+            <div class="creds">
+                admin / admin123<br>
+                alice / alice123<br>
+                bob / bob123<br>
+                charlie / charlie
+            </div>
+        </div>
+
+        <div class="vuln-note" style="margin-top:10px;">
+            <strong>⚠ Vulnerabilities demonstrated:</strong><br>
+            • No CSRF token (A01 - Broken Access Control)<br>
+            • Default/weak credentials (A07 - Auth Failures)<br>
+            • Username enumeration in error messages (A07)<br>
+            • No rate limiting / account lockout (A07)<br>
+            • Insecure session cookie on success (A07)
+        </div>
+
+        <p style="margin-top:16px;"><a href="/">← Back to Home</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile — VulnApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+        .navbar { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 30px; }
+        .navbar a { color: #ecf0f1; text-decoration: none; margin-right: 20px; font-weight: bold; }
+        .card { background: white; border-radius: 6px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        .field { margin: 12px 0; }
+        .field label { font-weight: bold; display: inline-block; width: 120px; color: #555; }
+        .field span { font-family: monospace; background: #f8f9fa; padding: 4px 8px; border-radius: 3px; }
+        .vuln-note { background: #fde8e8; border: 1px solid #e74c3c; padding: 12px; border-radius: 4px; margin-top: 16px; font-size: 0.85em; }
+        .idor-links { margin-top: 16px; }
+        .idor-links a { margin-right: 12px; color: #3498db; }
+        h2 { color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/search">Search</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="card">
+        <h2>User Profile</h2>
+        <div class="field"><label>User ID:</label> <span>{{ id }}</span></div>
+        <div class="field"><label>Username:</label> <span>{{ username }}</span></div>
+        <div class="field"><label>Email:</label> <span>{{ email }}</span></div>
+        <div class="field"><label>Role:</label> <span>{{ role }}</span></div>
+
+        <div class="vuln-note">
+            <strong>⚠ IDOR Vulnerability (A01 - Broken Access Control):</strong><br>
+            This profile data is accessible at <code>/profile/{{ id }}</code> without any authentication check.
+            Any user or unauthenticated visitor can view any profile by changing the ID.
+        </div>
+
+        <div class="idor-links">
+            <strong>Try accessing other profiles directly:</strong><br>
+            <a href="/profile/1">/profile/1 (admin)</a>
+            <a href="/profile/2">/profile/2 (alice)</a>
+            <a href="/profile/3">/profile/3 (bob)</a>
+            <a href="/profile/4">/profile/4 (charlie)</a>
+        </div>
+    </div>
+</body>
+</html>

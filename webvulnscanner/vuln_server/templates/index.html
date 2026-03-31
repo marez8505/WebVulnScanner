@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VulnApp — WebVulnScanner Test Target</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; }
+        .navbar { background: #2c3e50; padding: 12px 20px; border-radius: 6px; margin-bottom: 30px; }
+        .navbar a { color: #ecf0f1; text-decoration: none; margin-right: 20px; font-weight: bold; }
+        .navbar a:hover { color: #3498db; }
+        .warning { background: #e74c3c; color: white; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px; font-size: 0.9em; }
+        .card { background: white; border-radius: 6px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h1 { color: #2c3e50; }
+        h2 { color: #34495e; }
+        .vuln-list li { margin: 8px 0; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 0.8em; font-weight: bold; }
+        .badge-red { background: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/search">Search</a>
+        <a href="/login">Login</a>
+        <a href="/profile">Profile</a>
+        <a href="/comments">Comments</a>
+        <a href="/admin">Admin</a>
+    </div>
+
+    <div class="warning">
+        ⚠ <strong>INTENTIONALLY VULNERABLE APPLICATION</strong> — For WebVulnScanner testing only.
+        Do NOT expose to the internet. Authorized testing use only.
+    </div>
+
+    <div class="card">
+        <h1>VulnApp — Intentionally Vulnerable Web Application</h1>
+        <p>Welcome, <strong>{{ username }}</strong>!</p>
+        <p>This application intentionally contains OWASP Top 10 vulnerabilities for safe, local security testing.</p>
+    </div>
+
+    <div class="card">
+        <h2>Vulnerabilities Present <span class="badge badge-red">INTENTIONAL</span></h2>
+        <ul class="vuln-list">
+            <li><strong>A01 - Broken Access Control:</strong> <a href="/admin">Admin panel</a> has no auth check; <a href="/profile/1">IDOR on /profile/N</a></li>
+            <li><strong>A02 - Cryptographic Failures:</strong> <a href="/.env">.env file exposed</a>; no HTTPS enforcement</li>
+            <li><strong>A03 - Injection (SQLi):</strong> <a href="/search?q=test">Search</a> is vulnerable to SQL injection simulation</li>
+            <li><strong>A03 - Injection (XSS):</strong> <a href="/search?q=test">Search</a> and <a href="/comments">Comments</a> reflect unsanitized input</li>
+            <li><strong>A05 - Security Misconfiguration:</strong> No security headers (CSP, HSTS, X-Frame-Options, etc.)</li>
+            <li><strong>A05 - Security Misconfiguration:</strong> Directory listing on <a href="/static/">/static/</a></li>
+            <li><strong>A05 - Security Misconfiguration:</strong> <a href="/.git/config">.git/config exposed</a>; version disclosure headers</li>
+            <li><strong>A07 - Auth Failures:</strong> <a href="/login">Login form</a> has no CSRF token, no rate limit, predictable session tokens</li>
+            <li><strong>A07 - Auth Failures:</strong> Insecure cookies (no Secure/HttpOnly/SameSite flags)</li>
+        </ul>
+    </div>
+
+    {% if message %}
+    <div class="card" style="background:#fee;">{{ message }}</div>
+    {% endif %}
+</body>
+</html>
